@@ -1,0 +1,100 @@
+# ══════════════════════════════════════════
+# BRAVE & BRIGHT CO. — Docker Compose
+# ══════════════════════════════════════════
+version: '3.9'
+
+services:
+  app:
+    build:
+      context: .
+      target: development
+    container_name: bravebright_app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: bravebright
+      DB_USER: bb_user
+      DB_PASSWORD: bb_pass_dev
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: dev_jwt_secret_change_in_prod
+      JWT_EXPIRES_IN: 7d
+    volumes:
+      - .:/app
+      - /app/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - bb_network
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: bravebright_db
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: bravebright
+      POSTGRES_USER: bb_user
+      POSTGRES_PASSWORD: bb_pass_dev
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./server/database/migrations/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bb_user -d bravebright"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - bb_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: bravebright_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - bb_network
+
+  # Production nginx
+  nginx:
+    image: nginx:alpine
+    container_name: bravebright_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./devops/nginx/bravebright.conf:/etc/nginx/conf.d/default.conf
+      - ./client:/usr/share/nginx/html
+      - ./devops/ssl:/etc/nginx/ssl
+    depends_on:
+      - app
+    profiles:
+      - production
+    networks:
+      - bb_network
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  bb_network:
+    driver: bridge

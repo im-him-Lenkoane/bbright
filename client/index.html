@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Brave & Bright Co. — Quality baby clothing, toys & accessories. Fast delivery across South Africa.">
+  <meta name="theme-color" content="#FFD84D">
+  <meta property="og:title" content="Brave & Bright Co. — Baby Store">
+  <meta property="og:description" content="Quality baby clothing, toys & accessories delivered to your door.">
+  <title>Brave & Bright Co. — Where Every Little One Shines ⭐</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/components/components.css">
+  <link rel="stylesheet" href="/css/pages/pages.css">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>">
+
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Brave & Bright">
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div id="page-loader" class="page-loader" style="transition:opacity 0.4s">
+    <div class="loader-logo">⭐ Brave & Bright</div>
+    <div class="loader-dots">
+      <div class="loader-dot"></div>
+      <div class="loader-dot"></div>
+      <div class="loader-dot"></div>
+    </div>
+  </div>
+
+  <!-- Navbar Mount -->
+  <div id="navbar-mount"></div>
+
+  <!-- SPA App Root -->
+  <main id="app" role="main" aria-live="polite"></main>
+
+  <!-- Footer -->
+  <footer class="footer" id="site-footer">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-logo">
+          <div class="footer__brand-icon">⭐</div>
+          <div class="footer__brand-name">Brave & Bright</div>
+        </div>
+        <p class="footer__tagline">Where every little one shines. Quality baby products delivered with love across South Africa.</p>
+        <div class="footer__socials">
+          <a class="footer__social" href="#" aria-label="Facebook">📘</a>
+          <a class="footer__social" href="#" aria-label="Instagram">📸</a>
+          <a class="footer__social" href="#" aria-label="TikTok">🎵</a>
+          <a class="footer__social" href="#" aria-label="WhatsApp">💬</a>
+          <a class="footer__social" href="#" aria-label="X/Twitter">🐦</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__heading">Shop</div>
+        <a href="/shop" class="footer__link" data-link>All Products</a>
+        <a href="/shop?category=newborns" class="footer__link" data-link>Newborns</a>
+        <a href="/shop?category=clothing" class="footer__link" data-link>Clothing</a>
+        <a href="/shop?category=toys" class="footer__link" data-link>Toys</a>
+        <a href="/shop?category=for-motorists" class="footer__link" data-link>For Motorists</a>
+        <a href="/shop?section=sale" class="footer__link" data-link>On Sale 🏷️</a>
+      </div>
+      <div>
+        <div class="footer__heading">Support</div>
+        <a href="/about" class="footer__link" data-link>About Us</a>
+        <a href="/contact" class="footer__link" data-link>Contact</a>
+        <a href="/faq" class="footer__link" data-link>FAQ</a>
+        <a href="/suggest" class="footer__link" data-link>Suggest a Product</a>
+        <a href="/complaints/new" class="footer__link" data-link>Submit Complaint</a>
+      </div>
+      <div>
+        <div class="footer__heading">Legal</div>
+        <a href="/privacy" class="footer__link" data-link>Privacy Policy</a>
+        <a href="/terms" class="footer__link" data-link>Terms & Conditions</a>
+        <div class="footer__heading" style="margin-top:20px">Payments</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:18px">
+          <span title="Card">💳</span>
+          <span title="Ozow">🏦</span>
+          <span title="PayFast">⚡</span>
+          <span title="SnapScan">📱</span>
+          <span title="EFT">🏧</span>
+          <span title="COD">💵</span>
+          <span title="PayFlex">🔄</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 Brave & Bright Co. · Proudly South African 🇿🇦</span>
+      <span>Made with ❤️ for little ones everywhere</span>
+    </div>
+  </footer>
+
+  <!-- Toast Container (injected by Toast.js) -->
+
+  <!-- JavaScript — load in order -->
+  <script src="/js/config.js"></script>
+  <script src="/js/state.js"></script>
+  <script src="/js/api/api.js"></script>
+  <script src="/js/components/toast.js"></script>
+  <script src="/js/components/router.js"></script>
+  <script src="/js/components/navbar.js"></script>
+  <script src="/js/components/cart.js"></script>
+  <script src="/js/components/productCard.js"></script>
+  <!-- Pages -->
+  <script src="/js/pages/home.js"></script>
+  <script src="/js/pages/shop.js"></script>
+  <script src="/js/pages/productDetail.js"></script>
+  <script src="/js/pages/auth.js"></script>
+  <script src="/js/pages/checkout.js"></script>
+  <script src="/js/pages/account.js"></script>
+  <script src="/js/pages/complaints.js"></script>
+  <script src="/js/pages/suggest.js"></script>
+  <!-- Admin -->
+  <script src="/js/admin/admin.js"></script>
+  <script src="/js/admin/pages/dashboard.js"></script>
+  <script src="/js/admin/pages/products-admin.js"></script>
+  <script src="/js/admin/pages/orders-admin.js"></script>
+  <script src="/js/admin/pages/other-admin.js"></script>
+  <!-- App Boot (must be last) -->
+  <script src="/js/app.js"></script>
+
+  <!-- Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(()=>{});
+      });
+    }
+  </script>
+</body>
+</html>
+
