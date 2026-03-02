@@ -7,3 +7,8 @@ dist/
 coverage/
 .nyc_output/
 *.pem
+.pem
+*.csv
+.csv
+*.yml
+.yml
