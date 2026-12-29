@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Bright1K admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#fff;color:#17205A}
+h1,h2{color:#0047FF;font-style:italic}
+#dash{display:grid;grid-template-columns:200px 1fr;min-height:100vh}
+nav{background:#FFD100;padding:1rem;display:flex;flex-direction:column;gap:.4rem}
+main,#login{padding:1.2rem;min-width:0}#login{max-width:360px;margin:auto}
+button{background:#0047FF;color:#fff;border:0;border-radius:18px 3px;padding:.6rem 1rem;font:600 14px system-ui;cursor:pointer}
+nav button{background:#fff;color:#17205A;text-align:left}nav button[aria-current]{background:#9B00CC;color:#fff}
+button.del{background:#b00020}
+input,select,textarea{width:100%;padding:.6rem;border:1px solid #9aa3d0;border-radius:6px;font:inherit;margin:.2rem 0 .7rem}
+.row{border:1px solid #dde1f5;border-left:6px solid #9B00CC;border-radius:6px;padding:1rem;margin-bottom:.8rem;overflow-wrap:anywhere}
+img{max-width:180px;display:block;margin-bottom:.5rem}[hidden]{display:none!important}
+@media(max-width:700px){#dash{display:block}nav{flex-direction:row;overflow-x:auto}nav button{white-space:nowrap}}
+</style></head><body>
+<form id="login"><h1>Bright1K admin</h1><label>Email<input id="email" type="email" required autocomplete="username"></label>
+<label>Password<input id="pass" type="password" required autocomplete="current-password"></label><button>Sign in</button></form>
+<div id="dash" hidden><nav id="tabs"></nav><main><h2 id="title"></h2><p id="msg" role="status"></p><div id="list"></div></main></div>
+<p id="boot" role="status"></p>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/config.js"></script><script src="/admin.js"></script>
+</body></html>
